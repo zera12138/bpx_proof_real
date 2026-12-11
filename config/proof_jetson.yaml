@@ -1,0 +1,40 @@
+# BPX visual deployment. Provide a compatible local policy.
+policy_path: "../outputs/policy.ts"
+proof_vision: true
+proof_real_enabled: true
+proof_hip_roll_scale: 0.125
+proof_depth_port: 19875
+control_dt: 0.02
+
+kps: ["<RUN_KP_01>", "<RUN_KP_02>", "<RUN_KP_03>", "<RUN_KP_04>", "<RUN_KP_05>", "<RUN_KP_06>", "<RUN_KP_07>", "<RUN_KP_08>", "<RUN_KP_09>", "<RUN_KP_10>", "<RUN_KP_11>", "<RUN_KP_12>"]
+kds: ["<RUN_KD_01>", "<RUN_KD_02>", "<RUN_KD_03>", "<RUN_KD_04>", "<RUN_KD_05>", "<RUN_KD_06>", "<RUN_KD_07>", "<RUN_KD_08>", "<RUN_KD_09>", "<RUN_KD_10>", "<RUN_KD_11>", "<RUN_KD_12>"]
+default_angles: [0.0, 0.8, -1.5, 0.0, 0.8, -1.5,
+                 0.0, 0.8, -1.5, 0.0, 0.8, -1.5]
+
+# Capture the measured prone pose and use it as the return target.
+cycle_enabled: true
+cycle_lie_kd_damp: "<CYCLE_LIE_KD_DAMP>"
+cycle_rise_time: 2.0
+cycle_down_time: 4.0
+cycle_down_ease: 0.25
+cycle_rise_kp0: "<CYCLE_RISE_KP0>"
+cycle_rise_kd0: "<CYCLE_RISE_KD0>"
+cycle_rise_kp1: "<CYCLE_RISE_KP1>"
+cycle_rise_kd1: "<CYCLE_RISE_KD1>"
+cycle_sit_kp: "<CYCLE_SIT_KP>"
+cycle_sit_kd: "<CYCLE_SIT_KD>"
+cycle_gain_mode: smooth
+estop_damp_time: 1.0
+estop_kd: "<ESTOP_KD>"
+
+obs_scales_ang_vel: 1.0
+obs_scales_dof_pos: 1.0
+obs_scales_dof_vel: 1.0
+command_scale: [1.0, 1.0, 1.0]
+action_scale: 0.25
+num_obs: 450
+num_actions: 12
+max_cmd: [1.1, 0.5, 1.5]
+max_reverse_cmd: 0.5
+gamepad_device: "/dev/input/js0"
+robot_ip: "10.21.20.1"

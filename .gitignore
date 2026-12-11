@@ -1,0 +1,19 @@
+# Local policy files and test fixtures
+/outputs/
+*.ts
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.npz
+
+# Deployment builds and runtime
+/build/
+/build_*/
+/cmake-build-*/
+/logs/
+/.runtime-prefix
+/.run.lock
+*.so
+*.so.*
+__pycache__/

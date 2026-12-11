@@ -1,0 +1,16 @@
+[Unit]
+Description=BPX PROOF vision X+RT gamepad launcher
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=input
+WorkingDirectory=@ROOT@
+ExecStart=/usr/bin/python3 -u "@ROOT@/jetson/supervisor.py"
+Restart=on-failure
+RestartSec=2
+KillMode=mixed
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
